@@ -13,3 +13,27 @@ I chose this project because I am interested in the stock market and want to dev
 ## Project Objective
 
 The goal of this project is to develop a functional and user-friendly iOS application using Swift and SwiftUI. The application will retrieve stock market data through an external API, display stock information across multiple screens, and allow users to save and manage their watchlist locally.
+
+## Project Member
+
+- Name: Sargam Bhatta Lama
+- GitHub: Sargam2056
+- Project Type: Individual
+
+## Must-Have Features
+
+- Display a personalized stock watchlist.
+- Search for stocks by ticker symbol.
+- Retrieve stock market data using an external API.
+- Display stock prices and percentage changes.
+- Provide a stock details screen with additional market information.
+- Allow users to add and remove stocks from their watchlist.
+- Save the watchlist locally so it remains available when the application is reopened.
+- Handle loading states, invalid stock symbols, and network errors.
+
+## Nice-to-Have Features
+
+- Historical stock price charts.
+- Sort stocks by price or percentage change.
+- Display company logos.
+- Display recent stock market news.
