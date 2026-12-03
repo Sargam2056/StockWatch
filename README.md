@@ -37,3 +37,47 @@ The goal of this project is to develop a functional and user-friendly iOS applic
 - Sort stocks by price or percentage change.
 - Display company logos.
 - Display recent stock market news.
+
+## Application Wireframes
+
+The application will consist of three main screens:
+
+- Watchlist
+- Stock Search
+- Stock Details
+
+The wireframes also include application navigation, loading states, error states, and an empty watchlist state.
+
+[View Application Wireframes](wireframes/Wireframes.md)
+
+## Development Estimates
+
+| Feature | Estimated Hours |
+|---|---:|
+| Watchlist screen | 1.5 |
+| Stock search | 2 |
+| External API integration | 3 |
+| Stock prices and percentage changes | 1 |
+| Stock details screen | 1.5 |
+| Add and remove stocks | 1.5 |
+| Local data storage | 1.5 |
+| Loading and error handling | 1 |
+| Testing and debugging | 2 |
+| **Total Estimated Hours** | **15** |
+
+Since this is an individual project, I will be responsible for the design, implementation, testing, and documentation of all features.
+
+The must-have features will be prioritized during development. Nice-to-have features will be implemented if time permits.
+
+## Planned Technologies
+
+- Swift
+- SwiftUI
+- Xcode
+- URLSession for API requests
+- JSONDecoder for processing API responses
+- NavigationStack for screen navigation
+- UserDefaults for local watchlist storage
+- Git and GitHub for version control
+
+The external stock market API will be selected based on its availability, supported market data, and usage limitations.
