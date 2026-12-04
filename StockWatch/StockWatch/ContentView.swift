@@ -11,6 +11,7 @@ import SwiftUI
 struct ContentView: View {
 
     let stockService = StockService()
+    let storage = WatchlistStorage()
 
     @State private var stocks: [Stock] = []
     @State private var isLoading = false
@@ -75,6 +76,7 @@ struct ContentView: View {
                 }
                 .onDelete { offsets in
                     stocks.remove(atOffsets: offsets)
+                    storage.saveStocks(stocks)
                 }
 
                 if !errorMessage.isEmpty {
@@ -105,6 +107,7 @@ struct ContentView: View {
                                 $0.symbol == stock.symbol
                             }) {
                                 stocks.append(stock)
+                                storage.saveStocks(stocks)
                             }
                         }
 
@@ -113,6 +116,9 @@ struct ContentView: View {
                     }
                 }
             }
+        }
+        .onAppear {
+            stocks = storage.loadStocks()
         }
     }
 
@@ -149,6 +155,7 @@ struct ContentView: View {
                     remaining -= 1
 
                     if remaining == 0 {
+                        storage.saveStocks(stocks)
                         isLoading = false
                     }
                 }
