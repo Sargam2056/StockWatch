@@ -58,6 +58,15 @@ struct ContentView: View {
                 .padding(.vertical, 6)
             }
             .navigationTitle("StockWatch")
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    NavigationLink {
+                        StockSearchView()
+                    } label: {
+                        Image(systemName: "plus")
+                    }
+                }
+            }
         }
     }
 }
