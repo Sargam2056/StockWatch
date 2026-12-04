@@ -138,9 +138,8 @@ Potential future improvements include:
 - Company logos.
 - Recent stock market news.
 
-## References and Acknowledgments
+## References
 
 - CSC 680 course lectures and class code examples.
 - [Apple SwiftUI Documentation](https://developer.apple.com/documentation/swiftui)
 - [Finnhub API Documentation](https://finnhub.io/docs/api)
-- ChatGPT was used to assist with implementation, debugging, explanations, and project documentation. The application was manually built and tested throughout development.
