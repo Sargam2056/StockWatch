@@ -9,37 +9,45 @@
 import SwiftUI
 
 struct ContentView: View {
-    @State private var stocks: [Stock] = [
-        Stock(symbol: "AAPL", name: "Apple Inc.",
-              price: 230.50, percentChange: 1.20,
-              open: 228.00, high: 232.10,
-              low: 227.50, previousClose: 227.77),
 
-        Stock(symbol: "NVDA", name: "NVIDIA Corporation",
-              price: 145.30, percentChange: 2.35,
-              open: 142.50, high: 146.00,
-              low: 141.80, previousClose: 141.96),
+    let stockService = StockService()
 
-        Stock(symbol: "MU", name: "Micron Technology",
-              price: 115.80, percentChange: -0.85,
-              open: 117.00, high: 118.20,
-              low: 115.00, previousClose: 116.79),
-
-        Stock(symbol: "SNDK", name: "SanDisk Corporation",
-              price: 98.45, percentChange: 1.65,
-              open: 97.00, high: 99.20,
-              low: 96.50, previousClose: 96.85)
-    ]
+    @State private var stocks: [Stock] = []
+    @State private var isLoading = false
+    @State private var errorMessage = ""
 
     var body: some View {
+
         NavigationStack {
+
             List {
+
+                if isLoading {
+                    ProgressView("Updating prices...")
+                }
+
+                if stocks.isEmpty && !isLoading {
+                    VStack(spacing: 8) {
+
+                        Text("Your watchlist is empty")
+                            .font(.headline)
+
+                        Text("Tap + to add a stock.")
+                            .foregroundStyle(.secondary)
+                    }
+                    .padding()
+                }
+
                 ForEach(stocks) { stock in
+
                     NavigationLink {
                         StockDetailView(stock: stock)
                     } label: {
+
                         HStack {
+
                             VStack(alignment: .leading) {
+
                                 Text(stock.symbol)
                                     .font(.headline)
 
@@ -51,11 +59,15 @@ struct ContentView: View {
                             Spacer()
 
                             VStack(alignment: .trailing) {
+
                                 Text(stock.price, format: .currency(code: "USD"))
                                     .font(.headline)
 
                                 Text(String(format: "%+.2f%%", stock.percentChange))
-                                    .foregroundStyle(stock.percentChange >= 0 ? Color.green : Color.red)
+                                    .foregroundStyle(
+                                        stock.percentChange >= 0
+                                        ? Color.green : Color.red
+                                    )
                             }
                         }
                         .padding(.vertical, 6)
@@ -64,18 +76,80 @@ struct ContentView: View {
                 .onDelete { offsets in
                     stocks.remove(atOffsets: offsets)
                 }
+
+                if !errorMessage.isEmpty {
+                    Text(errorMessage)
+                        .foregroundStyle(.red)
+                }
             }
             .navigationTitle("StockWatch")
             .toolbar {
+
+                ToolbarItem(placement: .topBarLeading) {
+
+                    Button {
+                        refreshStocks()
+                    } label: {
+                        Image(systemName: "arrow.clockwise")
+                    }
+                    .disabled(isLoading || stocks.isEmpty)
+                }
+
                 ToolbarItem(placement: .topBarTrailing) {
+
                     NavigationLink {
+
                         StockSearchView { stock in
-                            if !stocks.contains(where: { $0.symbol == stock.symbol }) {
+
+                            if !stocks.contains(where: {
+                                $0.symbol == stock.symbol
+                            }) {
                                 stocks.append(stock)
                             }
                         }
+
                     } label: {
                         Image(systemName: "plus")
+                    }
+                }
+            }
+        }
+    }
+
+    private func refreshStocks() {
+
+        guard !stocks.isEmpty else {
+            return
+        }
+
+        isLoading = true
+        errorMessage = ""
+
+        let symbols = stocks.map { $0.symbol }
+        var remaining = symbols.count
+
+        for symbol in symbols {
+
+            stockService.fetchStock(symbol: symbol) { stock in
+
+                DispatchQueue.main.async {
+
+                    if let stock = stock {
+
+                        if let index = stocks.firstIndex(where: {
+                            $0.symbol == stock.symbol
+                        }) {
+                            stocks[index] = stock
+                        }
+
+                    } else {
+                        errorMessage = "Some stock prices could not be updated."
+                    }
+
+                    remaining -= 1
+
+                    if remaining == 0 {
+                        isLoading = false
                     }
                 }
             }
