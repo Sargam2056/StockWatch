@@ -34,7 +34,8 @@ struct ContentView: View {
     
     var body: some View {
         NavigationStack {
-            List(stocks) { stock in
+            List {
+                ForEach(stocks) { stock in
                 HStack {
                     VStack(alignment: .leading) {
                         Text(stock.symbol)
@@ -57,11 +58,19 @@ struct ContentView: View {
                 }
                 .padding(.vertical, 6)
             }
-            .navigationTitle("StockWatch")
+            .onDelete { offsets in
+                stocks.remove(atOffsets: offsets)
+            }
+        }
+        .navigationTitle("StockWatch")
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     NavigationLink {
-                        StockSearchView()
+                        StockSearchView { stock in
+                            if !stocks.contains(where: { $0.symbol == stock.symbol }) {
+                                stocks.append(stock)
+                            }
+                        }
                     } label: {
                         Image(systemName: "plus")
                     }

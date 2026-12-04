@@ -8,6 +8,9 @@
 import SwiftUI
 
 struct StockSearchView: View {
+    @Environment(\.dismiss) private var dismiss
+    let onAddStock: (Stock) -> Void
+    
     @State private var symbol = ""
     @State private var searchResult: Stock?
     @State private var errorMessage = ""
@@ -42,6 +45,12 @@ struct StockSearchView: View {
                 Text(stock.name)
 
                 Text(stock.price, format: .currency(code: "USD"))
+
+                Button("Add to Watchlist") {
+                    onAddStock(stock)
+                    dismiss()
+                }
+                .buttonStyle(.borderedProminent)
             }
 
             Text(errorMessage)
@@ -70,6 +79,8 @@ struct StockSearchView: View {
 
 #Preview {
     NavigationStack {
-        StockSearchView()
+        StockSearchView { stock in
+            print(stock.symbol)
+        }
     }
 }
