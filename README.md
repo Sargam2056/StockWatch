@@ -4,15 +4,11 @@ CSC 680 Final Project - iOS Stock Watchlist Application
 
 ## Project Overview
 
-StockWatch is an iOS application that allows users to search for stocks, view stock market information, and create a personalized watchlist. Users can track their favorite stocks and view information such as stock prices, price changes, and daily highs and lows.
+StockWatch is an iOS application that allows users to search for stocks, view stock market information, and manage a personalized watchlist. The application retrieves market data from the Finnhub API and saves the user's watchlist locally.
 
 ## Project Motivation
 
-I chose this project because I am interested in the stock market and want to develop an application that combines my personal interests with the mobile application development concepts learned in CSC 680.
-
-## Project Objective
-
-The goal of this project is to develop a functional and user-friendly iOS application using Swift and SwiftUI. The application will retrieve stock market data through an external API, display stock information across multiple screens, and allow users to save and manage their watchlist locally.
+I chose this project because I am interested in the stock market and wanted to develop an application that combines my personal interests with the mobile application development concepts learned in CSC 680.
 
 ## Project Member
 
@@ -20,33 +16,38 @@ The goal of this project is to develop a functional and user-friendly iOS applic
 - GitHub: Sargam2056
 - Project Type: Individual
 
-## Must-Have Features
+## Completed Must-Have Features
 
-- Display a personalized stock watchlist.
-- Search for stocks by ticker symbol.
-- Retrieve stock market data using an external API.
-- Display stock prices and percentage changes.
-- Provide a stock details screen with additional market information.
-- Allow users to add and remove stocks from their watchlist.
-- Save the watchlist locally so it remains available when the application is reopened.
-- Handle loading states, invalid stock symbols, and network errors.
+- [x] Display a personalized stock watchlist.
+- [x] Search for stocks by ticker symbol.
+- [x] Retrieve stock market data using an external API.
+- [x] Display stock prices and percentage changes.
+- [x] Provide a stock details screen with additional market information.
+- [x] Allow users to add and remove stocks from their watchlist.
+- [x] Save the watchlist locally using UserDefaults.
+- [x] Handle loading states, invalid stock symbols, and network errors.
 
-## Nice-to-Have Features
+## Additional Features
 
-- Historical stock price charts.
-- Sort stocks by price or percentage change.
-- Display company logos.
-- Display recent stock market news.
+- Manual stock price refresh.
+- Color-coded positive and negative percentage changes.
+- Duplicate stock prevention.
+- Empty watchlist message.
+- Case-insensitive stock symbol search.
+
+## Application Screenshots
+
+| Watchlist | Stock Search | Stock Details |
+|---|---|---|
+| ![Watchlist](screenshots/watchlist.png) | ![Stock Search](screenshots/search.png) | ![Stock Details](screenshots/details.png) |
 
 ## Application Wireframes
 
-The application will consist of three main screens:
+The application consists of three main screens:
 
-- Watchlist
-- Stock Search
-- Stock Details
-
-The wireframes also include application navigation, loading states, error states, and an empty watchlist state.
+1. Watchlist
+2. Stock Search
+3. Stock Details
 
 [View Application Wireframes](wireframes/Wireframes.md)
 
@@ -63,21 +64,83 @@ The wireframes also include application navigation, loading states, error states
 | Local data storage | 1.5 |
 | Loading and error handling | 1 |
 | Testing and debugging | 2 |
-| **Total Estimated Hours** | **15** |
+| Total Estimated Hours | 15 |
 
-Since this is an individual project, I will be responsible for the design, implementation, testing, and documentation of all features.
+Since this is an individual project, I was responsible for the design, implementation, testing, and documentation of all features, with assistance from the resources acknowledged below.
 
-The must-have features will be prioritized during development. Nice-to-have features will be implemented if time permits.
-
-## Planned Technologies
+## Technologies Used
 
 - Swift
 - SwiftUI
 - Xcode
-- URLSession for API requests
-- JSONDecoder for processing API responses
-- NavigationStack for screen navigation
-- UserDefaults for local watchlist storage
-- Git and GitHub for version control
+- URLSession
+- JSONEncoder and JSONDecoder
+- NavigationStack
+- UserDefaults
+- Finnhub REST API
+- Git and GitHub
 
-The external stock market API will be selected based on its availability, supported market data, and usage limitations.
+## Project Structure
+
+| File | Purpose |
+|---|---|
+| Stock.swift | Stock data model |
+| ContentView.swift | Main watchlist interface |
+| StockSearchView.swift | Stock search and add functionality |
+| StockDetailView.swift | Detailed stock market information |
+| StockService.swift | API requests and JSON decoding |
+| WatchlistStorage.swift | Local watchlist storage |
+| APIConfig.swift | Local API key configuration |
+
+## Installation and Setup
+
+1. Clone this repository.
+2. Open StockWatch/StockWatch.xcodeproj in Xcode.
+3. Create a free account at https://finnhub.io.
+4. Create a Swift file named APIConfig.swift in the application source folder.
+5. Add the following code:
+
+```swift
+import Foundation
+
+nonisolated struct APIConfig {
+    static let apiKey = "YOUR_FINNHUB_API_KEY"
+}
+```
+
+6. Replace the placeholder with your Finnhub API key.
+7. Select an iPhone simulator and run the application.
+
+APIConfig.swift is excluded from Git to prevent API credentials from being uploaded to the public repository.
+
+## Testing
+
+The application was manually tested using the iPhone 17 Pro simulator.
+
+Testing included:
+
+- Valid and invalid stock symbol searches.
+- Empty search input.
+- Adding and removing stocks.
+- Duplicate stock prevention.
+- Stock details and screen navigation.
+- Stock price refresh.
+- Watchlist persistence after restarting the application.
+
+## Limitations and Future Improvements
+
+Stock prices depend on Finnhub's data availability and API usage limits. Saved prices represent the last retrieved market data until the watchlist is refreshed.
+
+Potential future improvements include:
+
+- Historical stock price charts.
+- Sorting by price or percentage change.
+- Company logos.
+- Recent stock market news.
+
+## References and Acknowledgments
+
+- CSC 680 course lectures and class code examples.
+- [Apple SwiftUI Documentation](https://developer.apple.com/documentation/swiftui)
+- [Finnhub API Documentation](https://finnhub.io/docs/api)
+- ChatGPT was used to assist with implementation, debugging, explanations, and project documentation. The application was manually built and tested throughout development.
