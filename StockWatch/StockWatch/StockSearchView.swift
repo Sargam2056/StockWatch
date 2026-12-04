@@ -8,43 +8,52 @@
 import SwiftUI
 
 struct StockSearchView: View {
+
     @Environment(\.dismiss) private var dismiss
+
     let onAddStock: (Stock) -> Void
-    
+
+    let stockService = StockService()
+
     @State private var symbol = ""
     @State private var searchResult: Stock?
     @State private var errorMessage = ""
-
-    let availableStocks: [Stock] = [
-        Stock(symbol: "META", name: "Meta Platforms",
-              price: 650.00, percentChange: 1.25,
-              open: 642.00, high: 655.00,
-              low: 640.00, previousClose: 641.98),
-
-        Stock(symbol: "TSLA", name: "Tesla Inc.",
-              price: 350.00, percentChange: -1.50,
-              open: 355.00, high: 358.00,
-              low: 348.00, previousClose: 355.33)
-    ]
+    @State private var isLoading = false
 
     var body: some View {
-        VStack {
+
+        VStack(spacing: 16) {
+
             TextField("Enter stock symbol", text: $symbol)
                 .textFieldStyle(.roundedBorder)
                 .textInputAutocapitalization(.characters)
+                .autocorrectionDisabled()
 
             Button("Search") {
                 searchStock()
             }
             .buttonStyle(.borderedProminent)
+            .disabled(isLoading)
+
+            if isLoading {
+                ProgressView("Searching...")
+            }
 
             if let stock = searchResult {
+
                 Text(stock.symbol)
                     .font(.headline)
 
                 Text(stock.name)
 
                 Text(stock.price, format: .currency(code: "USD"))
+                    .font(.title)
+
+                Text(String(format: "%+.2f%%", stock.percentChange))
+                    .foregroundStyle(
+                        stock.percentChange >= 0
+                        ? Color.green : Color.red
+                    )
 
                 Button("Add to Watchlist") {
                     onAddStock(stock)
@@ -63,17 +72,34 @@ struct StockSearchView: View {
     }
 
     private func searchStock() {
+
         searchResult = nil
         errorMessage = ""
 
-        for stock in availableStocks {
-            if stock.symbol == symbol.uppercased() {
-                searchResult = stock
-                return
-            }
+        let ticker = symbol.trimmingCharacters(
+            in: .whitespacesAndNewlines
+        ).uppercased()
+
+        guard !ticker.isEmpty else {
+            errorMessage = "Please enter a stock symbol."
+            return
         }
 
-        errorMessage = "Stock not found."
+        isLoading = true
+
+        stockService.fetchStock(symbol: ticker) { stock in
+
+            DispatchQueue.main.async {
+
+                isLoading = false
+
+                if let stock = stock {
+                    searchResult = stock
+                } else {
+                    errorMessage = "Unable to retrieve stock. Check the symbol or your connection."
+                }
+            }
+        }
     }
 }
 
