@@ -22,6 +22,10 @@ struct ContentView: View {
         NavigationStack {
 
             List {
+                
+                Text("\(stocks.count) \(stocks.count == 1 ? "stock" : "stocks") in your watchlist")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
 
                 if isLoading {
                     ProgressView("Updating prices...")

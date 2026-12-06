@@ -34,6 +34,7 @@ I chose this project because I am interested in the stock market and wanted to d
 - Duplicate stock prevention.
 - Empty watchlist message.
 - Case-insensitive stock symbol search.
+- Dynamic stock count that automatically updates when stocks are added or removed from the watchlist.
 
 ## Application Screenshots
 
